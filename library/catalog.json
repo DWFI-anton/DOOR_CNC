@@ -1,0 +1,43 @@
+{
+  "hinges": [
+    {
+      "name": "TEC-TE340",
+      "description": "TEC-TE340",
+      "modes": {
+        "1": "Чистовая в коробку",
+        "2": "В полотно",
+        "11": "Черновая в коробку",
+        "12": "Сверление в коробку",
+        "21": "Сверление в полотно"
+      }
+    }
+  ],
+  "locks": [
+    {
+      "name": "AGB1025093",
+      "description": "AGB B010135006",
+      "modes": {
+        "2": "---- VREZKA ZAMKA V POLOTNO",
+        "21": "---- FREZEROVKA OTVERSTIA RUCHKI",
+        "22": "--- FREZEROVKA OTVERSTIA ZAVERTKI",
+        "25": "---- DRILL OTVERSTIA KREPLENIA"
+      }
+    }
+  ],
+  "thresholds": [
+    {
+      "name": "TEC-TE340",
+      "description": "TEC-TE340",
+      "modes": {
+        "1": "Чистовая в коробку",
+        "11": "Черновая в коробку",
+        "12": "Сверление в коробку",
+        "2": "В полотно",
+        "21": "Сверление в полотно"
+      }
+    }
+  ],
+  "closers": [],
+  "strike_plates": [],
+  "bolts": []
+}
