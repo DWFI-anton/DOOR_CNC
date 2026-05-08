@@ -10,7 +10,8 @@ DEFAULT_CATALOG = {
     "locks": [],
     "thresholds": [],
     "closers": [],
-    "bolts": []
+    "bolts": [],
+    "strike_plates": []
 }
 
 def load_catalog(path: str) -> dict:
@@ -65,6 +66,8 @@ def guess_category_from_content(filepath: str) -> Optional[str]:
             return 'closers'
         if 'SPING' in content_upper or 'BOLT' in content_upper:
             return 'bolts'
+        if 'STRIKE' in content_upper or 'PLATE' in content_upper or 'NAKLADKA' in content_upper:
+            return 'strike_plates'
     except Exception:
         pass
     return None
@@ -279,7 +282,7 @@ class CatalogEditorApp:
 
     def browse_sub_file(self):
         path = filedialog.askopenfilename(title="Выберите файл подпрограммы",
-                                          filetypes=[("ANC files", "*.anc"), ("Text files", "*.txt")])
+                                          filetypes=[("All files", "*.*")])
         if path:
             self.filepath_var.set(path)
             base = os.path.splitext(os.path.basename(path))[0]
@@ -321,9 +324,16 @@ class CatalogEditorApp:
         cat_choice = simpledialog.askstring("Категория",
                                             "Введите категорию (hinges/locks/...), или оставьте пустым для автоопределения:",
                                             parent=self.root)
-        files = [f for f in os.listdir(folder) if f.lower().endswith(('.anc', '.txt'))]
+        # Получаем все файлы (исключаем директории)
+        all_items = os.listdir(folder)
+        files = []
+        for item in all_items:
+            item_path = os.path.join(folder, item)
+            if os.path.isfile(item_path):
+                files.append(item)
+        
         if not files:
-            messagebox.showinfo("Импорт", "Подходящие файлы не найдены")
+            messagebox.showinfo("Импорт", "Файлы не найдены")
             return
 
         added = 0
@@ -385,7 +395,8 @@ class CatalogEditorApp:
         if not sel:
             messagebox.showwarning("Предупреждение", "Выберите режим")
             return
-        self.modes_table.delete(sel)
+        for item in sel:
+            self.modes_table.delete(item)
 
     def edit_mode_desc(self):
         sel = self.modes_table.selection()
